@@ -5,7 +5,7 @@ const QUICK = ['01','02','03','04','05','07','10','13','14','15','16','17','17b'
 const DEEP  = ['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','17b','18','19','19b','20','20b','21','21b','22','23','24'];
 const POS = {stocking:'60% 62%', swan:'45% 74%', dove:'50% 66%', candle:'60% 55%', angel:'50% 12%', tree:'70% 60%', rosette:'50% 22%', bells:'50% 50%'};
 const THUMB = {stocking:'98% 64%', swan:'46% 72%', dove:'50% 58%', candle:'80% 44%', angel:'50% 8%'};
-const COVERS = {stocking:'img/stocking.jpg', swan:'img/hero_swan.jpg', dove:'img/dove.jpg', candle:'img/candle.jpg', angel:'img/angel.jpg'};
+const COVERS = {stocking:'stocking.jpg', swan:'hero_swan.jpg', dove:'dove.jpg', candle:'candle.jpg', angel:'angel.jpg'};
 const fresh = () => ({lang:'en', track:'shchedryk', mode:'quick', narr:false, amb:false, rm:false, cur:'01', hist:[], a:{
   word:'', mom:[{c:'',img:''},{c:'',img:''},{c:'',img:''}], first:'', wins:[], own:[], goals:[{t:'',s:-1}], hard:'', lesson:'', thanks:'', left:'',
   feel:[], ownFeel:'', prio:[{t:'',w:'',s:''},{t:'',w:'',s:''},{t:'',w:'',s:''}], w27:'', letter:'', lph:[], sealed:false, note:-1,
@@ -114,15 +114,15 @@ function tag(label, field, ph) {
 
 /* ---------- screens ---------- */
 const S = {
-'01': {th:'dark', photo:'img/hero_swan.jpg', noBack:1, btn:'s01_c', body:() => `
+'01': {th:'dark', photo:'hero_swan.jpg', noBack:1, btn:'s01_c', body:() => `
   <div><p class="eye">${esc(t('s01_eye'))}</p><p class="sc">${esc(t('s01_h'))}</p><h1 class="h1">${esc(t('s01_t'))}</h1><p class="lead">${esc(t('s01_b'))}</p></div>`},
 '02': {btn:'begin', body:() => `${head(t('s02_eye'), t('s02_t'), t('s02_b'))}
   <div class="pick">
-   <button class="card" data-mode="quick" aria-pressed="${st.mode==='quick'}"><i class="tick">${CB}</i><img src="img/bauble.jpg" alt=""><b>${esc(t('quick'))}</b><span class="m">${esc(t('quick_m'))}</span><p>${esc(t('quick_d'))}</p></button>
-   <button class="card" data-mode="deep" aria-pressed="${st.mode==='deep'}"><i class="tick">${CB}</i><img src="img/horse_card.jpg" alt=""><b>${esc(t('deep'))}</b><span class="m">${esc(t('deep_m'))}</span><p>${esc(t('deep_d'))}</p></button>
+   <button class="card" data-mode="quick" aria-pressed="${st.mode==='quick'}"><i class="tick">${CB}</i><img src="bauble.jpg" alt=""><b>${esc(t('quick'))}</b><span class="m">${esc(t('quick_m'))}</span><p>${esc(t('quick_d'))}</p></button>
+   <button class="card" data-mode="deep" aria-pressed="${st.mode==='deep'}"><i class="tick">${CB}</i><img src="horse_card.jpg" alt=""><b>${esc(t('deep'))}</b><span class="m">${esc(t('deep_m'))}</span><p>${esc(t('deep_d'))}</p></button>
   </div>`},
 '03': {btn:'cont', body:() => `${head(t('s03_eye'), t('s03_t'), t('s03_b'))}
-  <div class="music"><img src="img/gramophone.png" alt="" class="sway">${[['18%','4%','r'],['25%','16%','r2'],['74%','12%','s'],['17%','58%','s'],['74%','48%','r'],['70%','72%','s2']].map((p,i) => `<span class="note ${p[2].replace('2','')}" style="left:${p[0]};top:${p[1]};animation-delay:${i*.6}s">${p[2].endsWith('2') ? ic.note2 : ic.note1}</span>`).join('')}</div>
+  <div class="music"><img src="gramophone.png" alt="" class="sway">${[['18%','4%','r'],['25%','16%','r2'],['74%','12%','s'],['17%','58%','s'],['74%','48%','r'],['70%','72%','s2']].map((p,i) => `<span class="note ${p[2].replace('2','')}" style="left:${p[0]};top:${p[1]};animation-delay:${i*.6}s">${p[2].endsWith('2') ? ic.note2 : ic.note1}</span>`).join('')}</div>
   ${opt('narr', ic.wave, t('narr'), t('narr_d'))}${opt('amb', ic.note, t('amb'), t('amb_d'))}${trackPicker()}
   <button class="prev" data-act="preview"><i>${ic.play}</i>${esc(t('preview'))}<span class="bars">${[4,9,6,12,8,14,7,11,5,9,6].map(h => `<span style="--h:${h}px"></span>`).join('')}</span><span class="dur">0:05</span></button>`},
 '04': {btn:'cont', body:() => `${head(qn(1) + t('s04_eye'), t('s04_t'), t('s04_b'))}${tag(t('myword'), 'word', t('word_ph'))}`},
@@ -146,30 +146,30 @@ const S = {
 '13': {th:'dark', photo:() => COVERS[A().cover], btn:'s13_c', body:() => `
   <div><p class="eye">${esc(t('s13_eye'))}</p><p class="sc">${esc(t('s13_h'))}</p><h1 class="h1">${esc(t('s13_t'))}</h1><p class="small" style="max-width:300px">${esc(t('s13_b'))}</p></div>
   <p class="big y13"><span>20</span><span>26</span></p>`},
-'14': {th:'dark green', photo:'img/tree.jpg', btn:'nextCard', body:() => `
+'14': {th:'dark green', photo:'tree.jpg', btn:'nextCard', body:() => `
   <div><p class="eye">${esc(t('s14_eye'))}</p><h1 class="wtitle">${esc(A().word.trim())}.</h1><p class="lead">${esc(t('s14_b'))}</p><p class="wsig" style="margin-top:40px">${esc(t('sig'))}</p></div>`},
-'15': {th:'dark green', photo:'img/rosette.jpg', top:1, end:1, btn:'nextCard', body:() => `
+'15': {th:'dark green', photo:'rosette.jpg', top:1, end:1, btn:'nextCard', body:() => `
   <div><div class="cnt"><span class="big" data-count="${winsList().length}">0</span><span class="cl">${esc(t('s15_t'))}</span></div><p class="lead">${esc(t('s15_b'))}</p>
   <p class="wsig" style="margin-top:28px">${esc(t('sig'))}</p></div>`},
-'16': {th:'dark', photo:'img/velvet_red.jpg', tile:1, btn:'nextCard', body:() => { const m = A().mom; return `
+'16': {th:'dark', photo:'velvet_red.jpg', tile:1, btn:'nextCard', body:() => { const m = A().mom; return `
   ${head(t('s16_eye'), t('s16_t'), t('s16_b'), 'h2')}
-  <div class="booth"><div class="strip" data-stamp="4,5,#fff,,"><div class="lb">${esc(t('booth'))}</div>${m.map((x,i) => `<div class="fr" style="background-image:url(${x.img || `img/photo${i+1}.jpg`})"></div>`).join('')}<div class="lb">${esc(t('booth2'))}</div></div>
+  <div class="booth"><div class="strip" data-stamp="4,5,#fff,,"><div class="lb">${esc(t('booth'))}</div>${m.map((x,i) => `<div class="fr" style="background-image:url(${x.img || `photo${i+1}.jpg`})"></div>`).join('')}<div class="lb">${esc(t('booth2'))}</div></div>
   <div class="caps"><div class="cap0"></div>${m.map((x,i) => `<div class="cp">${x.c || x.img ? `<span>${t('q')} 0${i+1}</span><b>${esc(x.c || '…')}</b>` : ''}</div>`).join('')}</div></div>
   <p class="small">${esc(t('stays'))}</p>`}},
-'17': {th:'dark green', photo:'img/dove.jpg', btn:'nextCard', body:() => `
+'17': {th:'dark green', photo:'dove.jpg', btn:'nextCard', body:() => `
   <div><p class="eye">${esc(t('s17_eye'))}</p><h1 class="wtitle" style="font-size:clamp(28px,8vw,40px)">${esc(A().lesson.trim())}</h1><p class="lead">${esc(t('s17_b'))}</p><p class="wsig" style="margin-top:40px">${esc(t('sig'))}</p></div>`},
 '17b': {btn:'cont', body:() => `${head(t('s17b_eye'), t('s17b_t'), t('s17b_b'))}<div class="sheet" data-stamp="5,6,paper,,"><div class="sum">${summary()}</div></div>`},
 '18': {btn:'s18_c', body:() => `${head(t('s18_eye'), t('s18_t'), t('s18_b'))}
   <div class="cards ${A().fmt}">${cardList().map(k => `<button class="cv" data-card="${k}" aria-pressed="${A().cards.includes(k)}"><div class="stf" data-stamp="4,4,#fff,,"><div class="im" style="background-image:url(${cardBg(k)});background-position:${cardPos(k)}"></div></div><i class="ck">${CB}</i><span>${esc(t('c_' + k))}</span></button>`).join('')}</div>
   <div class="big-seg"><button data-fmt="story" aria-pressed="${A().fmt==='story'}">${esc(t('story'))}</button><button data-fmt="post" aria-pressed="${A().fmt==='post'}">${esc(t('post'))}</button></div>
   <div><p class="eye" style="margin-bottom:10px">${esc(t('coverArt'))}</p><div class="covs">${Object.keys(COVERS).map(k => `<button class="cov" data-cover="${k}" aria-pressed="${A().cover===k}"><i style="background-image:url(${COVERS[k]});background-size:170% auto;background-position:${THUMB[k]}"></i>${esc(t('covers')[k])}</button>`).join('')}</div></div>`},
-'19': {th:'dark green', photo:'img/goat.jpg', top:1, end:1, btn:'s19_c', body:() => `
+'19': {th:'dark green', photo:'goat.jpg', top:1, end:1, btn:'s19_c', body:() => `
   <div><p class="eye">${esc(t('s19_eye'))}</p><p class="sc">${esc(t('s19_h'))}</p><h1 class="h1">${esc(t('s19_t'))}</h1><p class="lead">${esc(t('s19_b'))}</p></div>`},
 '19b': {btn:'cont', body:() => `${head(t('s19b_eye'), t('s19b_t'), t('s19b_b'))}
   <div class="chips" id="feels">${t('feels').map((f,i) => `<button class="chip" data-feel="${i}" aria-pressed="${A().feel.includes(i)}">${esc(f)}</button>`).join('')}${A().ownFeel ? `<button class="chip" data-act="rmfeel" aria-pressed="true">${esc(A().ownFeel)} ×</button>` : ''}</div>
   <div class="inw"><input class="inp" id="ownfeel" maxlength="24" placeholder="${esc(t('feel_ph'))}" enterkeyhint="done"><button class="tool" data-act="dictate">${ic.mic}${esc(t('dictate'))}</button></div>`},
 '20': {btn:'cont', opt:1, body:() => `${head(t('s20_eye'), t('s20_t'), t('s20_b'))}
-  <div><img class="bowtop" src="img/bow.png" alt=""><div class="sheet agenda" data-stamp="5,6,paper,,rgba(79,91,84,.18)"><h3>${esc(t('agenda'))}</h3><div class="sub">${esc(t('agenda2'))}</div>
+  <div><img class="bowtop" src="bow.png" alt=""><div class="sheet agenda" data-stamp="5,6,paper,,rgba(79,91,84,.18)"><h3>${esc(t('agenda'))}</h3><div class="sub">${esc(t('agenda2'))}</div>
   ${A().prio.map((p,i) => `<div class="pr"><span class="n">0${i+1}/</span><input class="t" data-pr="${i}:t" placeholder="${esc(t('p_ph'))}" value="${esc(p.t)}"><span></span><input data-pr="${i}:w" placeholder="${esc(t('why_ph'))}" value="${esc(p.w)}"><span></span><input data-pr="${i}:s" placeholder="${esc(t('step_ph'))}" value="${esc(p.s)}"></div>`).join('')}</div></div>`},
 '20b': {btn:'cont', body:() => `${head(t('s20b_eye'), t('s20b_t'), t('s20b_b'))}${tag(t('ichoose'), 'w27', t('w27_ph'))}
   ${A().feel.length || A().ownFeel ? `<div class="chips">${[...A().feel.map(i => t('feels')[i]), A().ownFeel].filter(Boolean).map(f => `<button class="chip" data-w27="${esc(f)}">${esc(f)}</button>`).join('')}</div>` : ''}`},
@@ -183,15 +183,15 @@ const S = {
   <div class="rd">${A().letter.trim() ? esc(A().letter) : `<span class="small" style="font-family:var(--mono)">${esc(t('emptyLetter'))}</span>`}</div>
   ${A().lph.length ? `<div class="lph">${A().lph.map(p => `<i style="background-image:url(${p})"></i>`).join('')}</div>` : ''}<div class="sign">${esc(t('s06_sign'))}</div></div>
   <div class="tools"><button class="tool" data-act="edit">${ic.pen}${esc(t('edit'))}</button></div>`},
-'22': {th:'dark', photo:'img/velvet_red.jpg', tile:1, btn:'s22_c', body:() => `
-  <div class="env22"><img src="img/env22.jpg" alt=""><i class="wax ${A().sealed ? 'on' : ''}">26</i></div>
+'22': {th:'dark', photo:'velvet_red.jpg', tile:1, btn:'s22_c', body:() => `
+  <div class="env22"><img src="env22.jpg" alt=""><i class="wax ${A().sealed ? 'on' : ''}">26</i></div>
   <div><p class="eye">${esc(t('s22_eye'))}</p><p class="sc" style="font-size:52px">${esc(t('s22_h'))}</p><h1 class="h2">${esc(t('s22_t'))}</h1><p class="lead">${esc(t('s22_b'))}</p></div>
   <div class="fromto"><span>${esc(t('from'))}</span><span>${esc(t('to'))}</span></div><div style="height:8px"></div>`},
 '23': {btn:'s23_c', body:() => { const n = t('notes'), k = A().note; return `${head(t('s23_eye'), t('s23_t'), k < 0 ? t('s23_b') : t('s23_b2'))}
   <div class="padw"><div class="padh"><b>${esc(t('pad'))}</b><span>${esc(t('pad2'))}</span></div>
   <div class="strips">${n.map((x,i) => i === k ? '<div class="strip2 torn"></div>' : `<div class="strip2 ${k < 0 && i===2?'hint':''} ${k >= 0 ? 'off' : ''}" data-note="${i}" role="button" tabindex="0" aria-label="${esc(x[0])}"><div class="vt"><b>${esc(x[0])}</b>${esc(x[1])}</div></div>`).join('')}</div></div>
   ${k >= 0 ? `<div class="kept"><div class="k"><b>${esc(n[k][0])}</b><span>${esc(n[k][1])}</span></div></div>` : ''}`}},
-'24': {th:'dark', env:'img/env_open.jpg', end:1, btn:'s24_c', card:1, body:() => `
+'24': {th:'dark', env:'env_open.jpg', end:1, btn:'s24_c', card:1, body:() => `
   <div><p class="eye">${esc(t('s24_eye'))}</p><p class="sc" style="font-size:54px">${esc(t('s24_h'))}</p><h1 class="h2">${esc(t('s24_t'))}</h1></div>
   <div class="pills">${st.mode==='deep' ? `<button class="pill" data-goto="20">${esc(t('p_plans'))}</button><button class="pill" data-goto="21b">${esc(t('p_letter'))}</button>` : `<button class="pill" data-goto="20b">${esc(t('p_word'))}</button>`}
   <button class="pill" data-goto="18">${esc(t('p_share'))}</button><button class="pill" data-act="restart">${esc(t('startOver'))}</button></div>`},
@@ -204,7 +204,7 @@ function summary() {
   const a = A(), rows = [], f = flow();
   const add = (k, code, html) => rows.push(`<button class="sr" data-goto="${code}"><span>${esc(t(k))}</span><div class="v">${html}</div></button>`);
   if (a.word.trim()) add('r_word', '04', `<span class="scw">${esc(a.word)}</span>`);
-  if (momFilled().length) add('r_mom', '05', `<div class="thumbs">${a.mom.map((m,i) => (m.c || m.img) ? `<figure><i style="background-image:url(${m.img || `img/photo${i+1}.jpg`})"></i><figcaption>${esc(m.c)}</figcaption></figure>` : '').join('')}</div>`);
+  if (momFilled().length) add('r_mom', '05', `<div class="thumbs">${a.mom.map((m,i) => (m.c || m.img) ? `<figure><i style="background-image:url(${m.img || `photo${i+1}.jpg`})"></i><figcaption>${esc(m.c)}</figcaption></figure>` : '').join('')}</div>`);
   if (winsList().length) add('r_wins', '07', `<div class="wrow"><b>${winsList().length}</b><span>${esc(winsList().slice(0,3).join(' '))}</span></div>`);
   if (f.includes('08') && a.goals.some(g => g.t)) add('r_goals', '08', esc(a.goals.filter(g => g.t).map(g => g.t + (g.s >= 0 ? ` (${t('st')[g.s]})` : '')).join(', ')));
   if (f.includes('06') && a.first.trim()) add('r_first', '06', esc(a.first));
@@ -214,7 +214,7 @@ function summary() {
   return rows.join('') || `<p class="small">${esc(t('nothingYet'))}</p>`;
 }
 const cardList = () => ['cover','word','wins','lesson','mom'].filter(k => k === 'cover' || flow().includes({word:'14',wins:'15',mom:'16',lesson:'17'}[k])).slice(0, 3);
-const cardBg = k => ({cover: COVERS[A().cover], word:'img/tree.jpg', wins:'img/bells.jpg', mom:'img/velvet_red.jpg', lesson:'img/dove.jpg'})[k];
+const cardBg = k => ({cover: COVERS[A().cover], word:'tree.jpg', wins:'bells.jpg', mom:'velvet_red.jpg', lesson:'dove.jpg'})[k];
 const cardPos = k => ({cover: POS[A().cover], word: POS.tree, wins: POS.bells, mom: 'center', lesson: POS.dove})[k];
 const cardTitle = k => ({cover: t('s13_h'), word: A().word, wins: winsList().length + ' ' + t('s15_t'), mom: t('s16_t'), lesson: A().lesson})[k] || '';
 
@@ -439,7 +439,7 @@ async function drawCard(k) {
   if (k === 'word') { x.font = mono(34); x.fillText(t('s14_eye'), P, 120); x.font = mono(130); wrap(A().word + '.', P, 180, W - 2 * P, 140); }
   if (k === 'wins') { x.font = mono(260); x.fillText(String(winsList().length), P, H - 720); x.font = mono(90); wrap(t('s15_t'), P, H - 430, W - 2 * P, 100); x.font = mono(34); wrap(t('s15_b'), P, H - 220, W - 2 * P, 46); }
   if (k === 'mom') { x.font = mono(34); x.fillText(t('s16_eye'), P, 120); x.font = mono(64); wrap(t('s16_t'), P, 180, W - 2 * P, 80);
-    const ims = await Promise.all(A().mom.map((m, i) => loadImg(m.img || `img/photo${i + 1}.jpg`))); let y = 400; const fw = 420;
+    const ims = await Promise.all(A().mom.map((m, i) => loadImg(m.img || `photo${i + 1}.jpg`))); let y = 400; const fw = 420;
     x.save(); x.translate(P + 20, 0); x.rotate(-.04); x.fillStyle = '#fff'; x.fillRect(0, y - 30, fw + 40, (fw * .92 + 24) * 3 + 50); x.restore();
     ims.forEach((im, i) => { if (!im) return; x.save(); x.translate(P + 20, 0); x.rotate(-.04); const s = Math.max(fw / im.width, fw * .92 / im.height); x.beginPath(); x.rect(20, y, fw, fw * .92); x.clip(); x.drawImage(im, 20 + (fw - im.width * s) / 2, y + (fw * .92 - im.height * s) / 2, im.width * s, im.height * s); x.restore(); x.fillStyle = '#FCFAF6'; x.font = scr(58); x.fillText(A().mom[i].c || '', P + fw + 90, y + 120); y += fw * .92 + 24; }); }
   if (k === 'lesson') { x.font = mono(34); x.fillText(t('s17_eye'), P, 120); x.font = mono(80); wrap(A().lesson, P, 180, W - 2 * P, 96); }
