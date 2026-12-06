@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Life Wrapped 2026</title>
+<style>
+/* VOICE: a tender, old-money Christmas letter to your own year.
+   IDEA: a velvet-lined stationery box: letters, stamps, tags, envelopes, wax.
+   PICTURE: real velvet ornaments full-bleed; paper sheets with scalloped edges.
+   COLOUR and TYPE: vanilla paper, forest velvet, primary red actions, berry wax; IBM Plex Mono + Great Vibes.
+   LAYOUT: one phone column, 16px sides, header, ruffle progress, story, nav pinned at the bottom. */
+:root{--van:#FCFAF6;--forest:#053B2D;--red:#941704;--berry:#650019;--warm:#EEE8E1;--sage:#4F5B54;--slate:#44576E;--wine:#3D000F;--pine:#0E2A20;
+--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--script:"Great Vibes","Snell Roundhand",cursive;color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#1c0309 url(img/velvet_red.jpg) center/420px;font:15px/1.5 var(--mono);color:var(--sage);overflow:hidden}
+body::before{content:"";position:fixed;inset:0;background:rgba(20,0,6,.55);pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.rm *,.rm *::before,.rm *::after{animation:none!important;transition-duration:.01s!important}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+#app{position:relative;margin:0 auto;width:100%;max-width:440px;height:100dvh;overflow:hidden;background:var(--van);box-shadow:0 0 80px rgba(0,0,0,.5)}
+@media(min-width:520px){#app{height:min(956px,calc(100dvh - 40px));margin-top:max(20px,calc((100dvh - 956px)/2));border-radius:36px}}
+</style>
+<link rel="stylesheet" href="app.css?v=13">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="paperpat" patternUnits="userSpaceOnUse" width="420" height="420"><image href="img/paper.jpg" width="420" height="420"/></pattern></defs></svg>
+<div id="app" aria-live="polite">
+  <div style="display:grid;place-items:center;height:100%;font:15px var(--mono);color:#4F5B54">Dear 2026,…</div>
+</div>
+<script src="i18n.js?v=13"></script>
+<script src="app.js?v=13"></script>
+</body>
+</html>
